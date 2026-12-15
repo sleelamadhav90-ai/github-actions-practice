@@ -1,0 +1,19 @@
+name: Use Personalized Greeter
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Personalized Greeter
+        uses: ./.github/actions/greet
+        with:
+          name: Madhav

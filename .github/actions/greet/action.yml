@@ -1,0 +1,13 @@
+
+name: Personalized Greeter
+description: A custom JavaScript action that greets a person
+
+inputs:
+  name:
+    description: Name of the person to greet
+    required: true
+    default: Developer
+
+runs:
+  using: node24
+  main: index.js
