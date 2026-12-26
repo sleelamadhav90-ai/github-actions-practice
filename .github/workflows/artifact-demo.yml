@@ -1,17 +1,18 @@
-name: Workflow Artifacts Demo
+name: Workflow Artifacts
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
-  build:
+  artifact-demo:
     runs-on: ubuntu-latest
 
     steps:
       - name: Create a file
         run: |
-          mkdir output
+          mkdir -p output
           echo "Hello from GitHub Actions!" > output/message.txt
 
       - name: Upload artifact
@@ -19,3 +20,12 @@ jobs:
         with:
           name: my-first-artifact
           path: output/message.txt
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: my-first-artifact
+          path: downloaded
+
+      - name: Display downloaded file
+        run: cat downloaded/message.txt
